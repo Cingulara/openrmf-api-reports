@@ -5,16 +5,17 @@ This is the OpenRMF Reports API for running reports with data formatted for quic
 
 * GET to /system/{systemGroupId}/acaspatchdata to get a NESSUS ACAS Patch data report
 * GET to /system/{systemGroupId}/vulnid/{vulnid} to get a list of Vunlerabilities based on the VULN ID passed
-* POST to /reloaddata to reload report data from checklists and Nessus ACAS scan file data
 * /swagger/ gives you the API structure.
 
-## NATS Messaging calls made
-* openrmf.report.refresh.nessuspatchdata to reload Nessus data across all systems
-* openrmf.report.refresh.vulnerabilitydata to reload all individual vulnerability data per checklists across all systems
+## NATS Messaging
+`NATSClient.RefreshNessusACASData()` publishes an empty message to
+`openrmf.report.refresh.nessuspatchdata` using `NATSSERVERURL`. Await this method
+to complete the publish and server round trip; server errors are logged. No API
+endpoint currently calls it.
 
 ## Making your local Docker image
 * make build
-* make latest
+* make dockerhub
 
 ## creating the user
 * ~/mongodb/bin/mongo 'mongodb://root:myp2ssw0rd@localhost'
@@ -24,7 +25,3 @@ This is the OpenRMF Reports API for running reports with data formatted for quic
 
 ## connecting to the database collection straight
 ~/mongodb/bin/mongo 'mongodb://openrmfreport:openrmf1234!@localhost/openrmfreport?authSource=admin'
-
-## Using Jaeger
-
-The Jaeger Client is https://github.com/jaegertracing/jaeger-client-csharp. We use defaults but you can specify ENV for configuration.
