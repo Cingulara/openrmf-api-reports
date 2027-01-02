@@ -25,3 +25,11 @@ endpoint currently calls it.
 
 ## connecting to the database collection straight
 ~/mongodb/bin/mongo 'mongodb://openrmfreport:openrmf1234!@localhost/openrmfreport?authSource=admin'
+
+### How to run NATS
+* docker run --rm --name nats-main -p 4222:4222 -p 6222:6222 -p 8222:8222 nats
+* this is the default and lets you run a NATS server version 1.2.0 (as of 8/2018)
+* just runs in memory and no streaming (that is separate)
+
+## .NET 10
+Need to at a minimum use the `mcr.microsoft.com/dotnet/sdk:10.0` image to run this.
